@@ -1,0 +1,62 @@
+/* Estilos propios. Después de editar, regenere css/styles.css (ver LEEME.md) */
+@tailwind base; @tailwind components; @tailwind utilities;
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 8rem; }
+  body { @apply font-texto text-slate-800 text-lg; }
+  h2 { @apply font-titulo font-extrabold text-3xl text-verde mb-4; }
+  h3 { @apply font-titulo font-semibold text-xl mb-2; }
+}
+@layer components {
+  .caja { @apply max-w-6xl mx-auto px-5; }
+  .seccion { @apply py-14; }
+  .boton { @apply bg-amber-400 text-slate-900 font-semibold px-5 py-2 rounded; }
+  .enlace { @apply underline text-azul; }
+}
+@layer components {
+  .control { @apply absolute top-1/3 bg-white text-slate-900 w-11 h-11 rounded-full; }
+  [aria-current="page"] { @apply underline underline-offset-4; }
+}
+@layer components {
+  .tarjeta { @apply block border-l-4 border-verde bg-verde/5 p-5 font-titulo font-semibold text-azul text-xl; }
+  .volver { @apply inline-block border-2 border-verde text-verde font-semibold rounded px-4 py-2; }
+}
+@layer components {
+  .panel { @apply space-y-3 my-6 p-4 border-2 border-verde/30 rounded; }
+  .panel label { @apply block font-semibold; }
+  .panel input:not([type=checkbox]):not([type=hidden]), .panel textarea { @apply block w-full border border-slate-400 rounded p-2 font-normal; }
+}
+.actividad-control { top: 50%; transform: translateY(-50%); }
+.actividad-control--anterior { left: .75rem; }
+.actividad-control--siguiente { right: .75rem; }
+.actividad-comentario {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  padding: .75rem 1rem;
+  border-radius: .5rem;
+  background: rgba(15, 23, 42, .88);
+  color: white;
+  font-size: .875rem;
+  line-height: 1.25rem;
+  opacity: 0;
+  transform: translateY(.5rem);
+  transition: opacity .2s, transform .2s;
+  pointer-events: none;
+}
+.actividad-carrusel:hover .actividad-comentario {
+  opacity: 1;
+  transform: translateY(0);
+}
+.publicacion-card {
+  border: 1px solid rgba(20, 97, 47, .2);
+  border-radius: .5rem;
+  padding: 1rem;
+  transition: background-color .2s, border-color .2s, box-shadow .2s, transform .2s;
+}
+.publicacion-card:hover {
+  background-color: rgba(20, 97, 47, .04);
+  border-color: #14612f;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, .1);
+  transform: translateY(-2px);
+}

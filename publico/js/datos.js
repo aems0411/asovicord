@@ -38,7 +38,16 @@ const DATOS = {
     fecha: "2026-12-19",
     titulo: "Asesoría jurídica para las familias asistentes",
     texto: "Durante el encuentro se brindó orientación jurídica a las personas asistentes, acercándolas a información y rutas para la defensa de sus derechos.",
-    fotos: [],
+    fotos: [
+      "img/asesoria%20juridica1.jpeg",
+      "img/asesoria%20juridica2.jpeg",
+      "img/asesoria%20juridica3.jpeg"
+    ],
+    comentarios_fotos: [
+      "Familias participan en el espacio de orientación jurídica.",
+      "Jornada de asesoría y acompañamiento a la comunidad.",
+      "Encuentro comunitario para informar y orientar a las familias."
+    ],
     video: ""
   }],
 
