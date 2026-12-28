@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Administración | ASOVICORD</title><link rel="stylesheet" href="css/styles.css"></head>
+<body><main class="max-w-2xl mx-auto p-5">
+<h2>Administración</h2><p id="aviso" role="status" class="font-semibold text-azul my-3"></p>
+<form id="acceso" class="panel">
+ <label>Correo<input name="email" type="email" required autocomplete="username"></label>
+ <label>Contraseña<input name="password" type="password" required autocomplete="current-password"></label>
+ <button class="boton">Ingresar</button></form>
+<div id="zona" hidden>
+ <button id="salir" class="volver">Cerrar sesión</button>
+ <form id="f-carrusel" class="panel"><h3>Agregar imagen al carrusel y a Publicaciones</h3>
+  <input name="id" type="hidden">
+  <label>Foto (obligatoria al crear; se conserva al editar)<input name="foto" type="file" accept="image/*"></label>
+  <label>Título de la publicación<input name="pie" required></label>
+  <label>Descripción breve<textarea name="descripcion" rows="3" required></textarea></label>
+  <label><span><input type="checkbox" required> Hay autorización para publicarla</span></label>
+  <button class="boton">Guardar publicación</button></form>
+ <ul id="l-carrusel"></ul>
+ <form id="f-actividad" class="panel"><h3>Crear o editar actividad</h3>
+  <input name="id" type="hidden">
+  <label>Título<input name="titulo" required></label>
+  <label>Fecha<input name="fecha" type="date" required></label>
+  <label>Descripción de la actividad<textarea name="texto" rows="4" required></textarea></label>
+  <label>Enlace del video<input name="video" type="url"></label>
+  <label>Agregar fotos<input name="nuevas" type="file" accept="image/*" multiple></label>
+  <div id="comentarios-actuales"></div>
+  <label>Comentario para cada foto nueva (uno por línea, en el mismo orden)<textarea name="comentariosFotos" rows="4"></textarea></label>
+  <label><span><input name="reemplazar" type="checkbox"> Reemplazar las fotos actuales por las nuevas</span></label>
+  <label><span><input name="visible" type="checkbox" checked> Visible en la página</span></label>
+  <label><span><input type="checkbox" required> Hay autorización para publicar este contenido</span></label>
+  <button class="boton">Guardar actividad</button> <button type="reset" class="underline">Limpiar</button></form>
+ <ul id="l-actividad"></ul>
+ <form id="f-noticia" class="panel"><h3>Publicar noticia</h3>
+  <label>Título<input name="titulo" required></label>
+  <label>Fecha<input name="fecha" type="date" required></label>
+  <label>Resumen con sus palabras<textarea name="resumen" rows="3" required></textarea></label>
+  <label>Enlace a la fuente<input name="enlace" type="url" pattern="https://.*"></label>
+  <button class="boton">Publicar noticia</button></form>
+ <ul id="l-noticia"></ul>
+</div></main>
+<script src="js/vendor/supabase.js" defer></script><script src="js/config.js" defer></script><script src="js/admin.js" defer></script>
+</body></html>
