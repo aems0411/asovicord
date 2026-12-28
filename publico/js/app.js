@@ -115,9 +115,20 @@ if ($("lista-actividades")) [...DATOS.actividades].sort((a, b) => b.fecha.locale
   $("lista-actividades").append(art);
 });
 
-if ($("lista-proyectos")) DATOS.proyectos.forEach(([nombre, quienes, valor]) => {
+if ($("lista-proyectos")) DATOS.proyectos.forEach(([nombre, quienes, valor, icono]) => {
   const fila = el("div", "grid md:grid-cols-4 gap-1 border-t border-verde/30 py-3");
-  fila.append(el("strong", "md:col-span-2", nombre), el("span", "", quienes), el("span", "md:text-right", valor));
+  const titulo = el("div", "flex items-center gap-3 md:col-span-2");
+  const ilustracion = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  ilustracion.setAttribute("width", "44");
+  ilustracion.setAttribute("height", "44");
+  ilustracion.setAttribute("viewBox", "0 0 48 48");
+  ilustracion.setAttribute("aria-hidden", "true");
+  const uso = document.createElementNS("http://www.w3.org/2000/svg", "use");
+  uso.setAttribute("href", `img/proyectos.svg#${icono}`);
+  uso.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", `img/proyectos.svg#${icono}`);
+  ilustracion.append(uso);
+  titulo.append(ilustracion, el("strong", "", nombre));
+  fila.append(titulo, el("span", "", quienes), el("span", "md:text-right", valor));
   $("lista-proyectos").append(fila);
 });
 
@@ -148,16 +159,46 @@ if ($("lista-publicaciones")) DATOS.fotos.forEach(f => {
   if (f.descripcion) tarjeta.append(el("p", "mx-auto max-w-prose text-sm", f.descripcion));
   $("lista-publicaciones").append(tarjeta);
 });
-/* Noticias: título, resumen y enlace a la fuente (no se copia el artículo) */
+/* Noticias: resumen, detalle desplegable, fotografía acreditada y enlace a la fuente */
 if ($("lista-noticias")) [...DATOS.noticias].sort((a, b) => (b.fecha || "").localeCompare(a.fecha || "")).forEach(n => {
-  const art = el("article", "border-l-4 border-verde pl-5");
-  art.append(el("h3", "", n.titulo),
+  const art = el("article", n.imagen
+    ? "publicacion-card grid gap-5 md:grid-cols-2"
+    : "publicacion-card");
+  const contenido = el("div", "space-y-3");
+  if (n.imagen) {
+    const figura = el("figure", "space-y-2");
+    const imagen = el("img", "h-72 w-full rounded object-cover bg-white");
+    imagen.src = n.imagen;
+    imagen.alt = "Fotografía de " + n.titulo;
+    imagen.loading = "lazy";
+    imagen.decoding = "async";
+    figura.append(imagen);
+    if (n.creditoImagen) {
+      const credito = el("figcaption", "mt-2 text-sm text-slate-600", "Crédito de imagen: ");
+      const enlaceCredito = n.creditoEnlace || n.enlace;
+      if (enlaceCredito.startsWith("https://")) {
+        const fuente = el("a", "enlace", n.creditoImagen);
+        fuente.href = enlaceCredito; fuente.target = "_blank"; fuente.rel = "noopener";
+        credito.append(fuente);
+      } else credito.append(n.creditoImagen);
+      figura.append(credito);
+    }
+    art.append(figura);
+  }
+  contenido.append(el("h3", "", n.titulo),
     el("p", "text-azul", n.fecha ? new Date(n.fecha + "T12:00").toLocaleDateString("es-CO", { dateStyle: "long" }) : ""),
     el("p", "max-w-prose", n.resumen));
-  if (n.enlace.startsWith("https://")) {
-    const l = el("a", "enlace", "Leer en la fuente"); l.href = n.enlace; l.target = "_blank"; l.rel = "noopener";
-    art.append(l);
+  if (n.texto) {
+    const detalle = el("details", "max-w-prose");
+    detalle.append(el("summary", "font-semibold text-azul underline", "Leer la nota completa"),
+      el("p", "mt-3 leading-relaxed text-slate-700", n.texto));
+    contenido.append(detalle);
   }
+  if (n.enlace.startsWith("https://")) {
+    const l = el("a", "enlace inline-block mt-3", "Leer en la fuente"); l.href = n.enlace; l.target = "_blank"; l.rel = "noopener";
+    contenido.append(l);
+  }
+  art.append(contenido);
   $("lista-noticias").append(art);
 });
 if ($("copiar")) $("copiar").onclick = () => navigator.clipboard.writeText($("cuenta").textContent)

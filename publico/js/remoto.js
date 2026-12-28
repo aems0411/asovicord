@@ -13,7 +13,21 @@ async function cargarRemoto() {
     }
     if (document.getElementById("lista-actividades"))
       DATOS.actividades = await pedir("actividades?select=*&visible=is.true&order=fecha.desc&limit=50");
-    if (document.getElementById("lista-noticias"))
-      DATOS.noticias = await pedir("noticias?select=*&order=fecha.desc.nullslast&limit=30");
+    if (document.getElementById("lista-noticias")) {
+      const noticiasLocales = DATOS.noticias;
+      const noticiasRemotas = await pedir("noticias?select=*&order=fecha.desc.nullslast&limit=30");
+      DATOS.noticias = noticiasRemotas.map(noticia => {
+        const detalleLocal = noticiasLocales.find(local => local.enlace === noticia.enlace);
+        return detalleLocal ? {
+          ...noticia,
+          titulo: detalleLocal.titulo,
+          resumen: detalleLocal.resumen,
+          texto: detalleLocal.texto,
+          imagen: detalleLocal.imagen,
+          creditoImagen: detalleLocal.creditoImagen,
+          creditoEnlace: detalleLocal.creditoEnlace
+        } : noticia;
+      });
+    }
   } catch (e) { console.warn("Supabase no disponible", e); }
 }
