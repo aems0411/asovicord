@@ -1,10 +1,10 @@
 /* CONTENIDO EDITABLE. Cambie este archivo para actualizar la página.
    Fase siguiente: estos mismos campos vendrán de Supabase (panel de administración). */
 const DATOS = {
-  // Cambie a false para activar el enlace de producción después de probar.
-  modoPruebasWompi: true,
+  // El enlace de producción de la cuenta actualizada está activo.
+  modoPruebasWompi: false,
   enlaceWompiPruebas: "https://checkout.wompi.co/l/test_VPOS_agLgRn",
-  enlaceWompiProduccion: "https://checkout.wompi.co/l/VPOS_Z7AdvK",
+  enlaceWompiProduccion: "https://checkout.wompi.co/l/VPOS_TDOBXu",
 
   // Carrusel (1600x900). Para cambiar una foto, sobrescriba el archivo con el mismo nombre.
   fotos: [
